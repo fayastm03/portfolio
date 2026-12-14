@@ -27,7 +27,7 @@ export function Hero() {
       <div className="hero-copy">
         <p className="mobile-location"><Icon name="globe" /> Kannur, Kerala</p>
         <h1>Fayas T M<span>.</span></h1>
-        <p className="hero-role">Researcher &amp; Developer at Technaureus</p>
+        <p className="hero-role">Researcher &amp; Software Developer</p>
         <p className="hero-summary">I build mobile and web applications and automate everyday business tasks.</p>
         <div className="hero-actions">
           <a className="button primary" href="#work">View selected work <Icon name="down" /></a>
