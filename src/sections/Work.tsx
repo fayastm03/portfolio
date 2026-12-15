@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useRef, type MouseEvent } from 'react'
 import { projects, type Project } from '../data/portfolio'
 import { Icon } from '../components/Icon'
 import n8nLogo from '../../assets/n8n-logo.svg'
@@ -21,22 +21,24 @@ function WorkflowOverview() {
 
 function ProjectCard({ project }: { project: Project }) {
   const dialog = useRef<HTMLDialogElement>(null)
-  const trigger = useRef<HTMLButtonElement>(null)
-  const open = () => dialog.current?.showModal()
+  function open(event: MouseEvent<HTMLButtonElement>) {
+    event.currentTarget.focus({ preventScroll: true })
+    dialog.current?.showModal()
+  }
 
   return <article className={project.workflow ? 'project workflow-project' : 'project'}>
-    {project.image && <button ref={trigger} className="project-preview" onClick={open} aria-label={`View ${project.title} project details`} aria-haspopup="dialog">
+    {project.image && <button className="project-preview" onClick={open} aria-label={`View ${project.title} project details`} aria-haspopup="dialog">
       <img src={project.image} alt={project.alt} loading="lazy" />
-      <span className="preview-icon"><Icon name="northeast" /></span>
+      <span className="preview-icon"><span className="preview-label">Details</span><Icon name="northeast" /></span>
     </button>}
     <div className="project-copy">
       <div className="project-meta">{project.category}</div>
       <h3>{project.title}</h3>
       <p>{project.summary}</p>
-      {project.workflow && <button ref={trigger} className="button primary workflow-trigger" onClick={open} aria-haspopup="dialog">View workflow details <Icon name="northeast" /></button>}
+      {project.workflow && <button className="button primary workflow-trigger" onClick={open} aria-haspopup="dialog">View workflow details <Icon name="northeast" /></button>}
     </div>
     {project.workflow && <WorkflowOverview />}
-    <dialog ref={dialog} aria-label={`${project.title} project details`} onClose={() => trigger.current?.focus({ preventScroll: true })}
+    <dialog ref={dialog} aria-label={`${project.title} project details`}
       onClick={e => { if (e.target === e.currentTarget) dialog.current?.close() }}>
       <div className="detail-content">
         <button autoFocus className="close-button" onClick={() => dialog.current?.close()} aria-label="Close project details"><Icon name="close" /></button>
