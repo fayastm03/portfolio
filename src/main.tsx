@@ -5,6 +5,7 @@ import '@fontsource/poppins/latin-400.css'
 import '@fontsource/poppins/latin-500.css'
 import '@fontsource/poppins/latin-700.css'
 import './styles.css'
+import { SiteNavigation } from './components/SiteNavigation'
 import { Hero } from './sections/Hero'
 import { Work } from './sections/Work'
 import { Background } from './sections/Background'
@@ -13,7 +14,7 @@ import { Contact } from './sections/Contact'
 function App() {
   return <>
     <a className="skip-link" href="#work">Skip to selected work</a>
-    <Hero /><main><Work /><Background /></main><Contact />
+    <SiteNavigation /><Hero /><main><Work /><Background /></main><Contact />
   </>
 }
 

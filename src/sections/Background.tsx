@@ -9,13 +9,14 @@ const capabilities = [
 
 export function Background() {
   return <>
-    <section id="services" className="band"><div className="section split" id="toolkit">
-      <h2>Capabilities</h2><div className="rows">{capabilities.map(([title, stack, desc]) => <article className="row" key={title}>
-        <h3>{title}</h3><p>{desc}</p><small>{stack}</small>
-      </article>)}</div>
-    </div></section>
     <section id="experience" className="section split experience"><h2>Experience<br /> &amp; education</h2>
       <ExperienceRoute />
     </section>
+    <section id="services" className="band"><div className="section skills" id="toolkit">
+      <h2>Skills</h2><div className="rows">{capabilities.map(([title, stack, desc]) => <article className="row" key={title}>
+        <h3>{title}</h3><p>{desc}</p><small>{stack}</small>
+      </article>)}</div>
+    </div></section>
+
   </>
 }

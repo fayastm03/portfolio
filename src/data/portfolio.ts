@@ -12,6 +12,7 @@ export const profile = {
 }
 
 interface ProjectInfo {
+  featured?: boolean
   title: string
   category: string
   summary: string
@@ -28,6 +29,7 @@ export type Project = ProjectInfo & (
 export const projects: Project[] = [
   {
     title: 'Torque MotoTech',
+    featured: true,
     category: 'Web commerce',
     image: torque,
     alt: 'Torque MotoTech e-commerce storefront preview',
@@ -41,6 +43,7 @@ export const projects: Project[] = [
   },
   {
     title: 'Real-Time Chat',
+    featured: true,
     category: 'Mobile messaging',
     image: chat,
     alt: 'Mobile screens from the Flutter messaging application',
@@ -53,6 +56,7 @@ export const projects: Project[] = [
   },
   {
     title: 'Smart Enquiry Management System',
+    featured: true,
     category: 'AI-assisted workflow automation',
     summary: 'I built a local n8n workflow for a fictional software company. It classifies incoming enquiries with Gemini, logs them in Google Sheets, and alerts the team in Slack.',
     details: [

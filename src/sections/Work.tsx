@@ -19,22 +19,28 @@ function WorkflowOverview() {
   </figure>
 }
 
-function ProjectCard({ project }: { project: Project }) {
+function ProjectCard({ project, compact = false }: { project: Project; compact?: boolean }) {
+  const Heading = compact ? 'h4' : 'h3'
   const dialog = useRef<HTMLDialogElement>(null)
   function open(event: MouseEvent<HTMLButtonElement>) {
     event.currentTarget.focus({ preventScroll: true })
     dialog.current?.showModal()
   }
 
-  return <article className={project.workflow ? 'project workflow-project' : 'project'}>
-    {project.image && <button className="project-preview" onClick={open} aria-label={`View ${project.title} project details`} aria-haspopup="dialog">
+  return <article className={compact ? 'project project-row' : project.workflow ? 'project workflow-project' : 'project'}>
+    {project.image && !compact && <button className="project-preview" onClick={open} aria-label={`View ${project.title} project details`} aria-haspopup="dialog">
       <img src={project.image} alt={project.alt} loading="lazy" />
       <span className="preview-icon"><span className="preview-label">Details</span><Icon name="northeast" /></span>
     </button>}
+    {compact && project.image && <img className="list-thumbnail" src={project.image} alt={project.alt} loading="lazy" />}
     <div className="project-copy">
       <div className="project-meta">{project.category}</div>
-      <h3>{project.title}</h3>
+      <Heading>{project.title}</Heading>
       <p>{project.summary}</p>
+      {(compact || project.live) && <div className="project-actions">
+        {compact && <button type="button" onClick={open} aria-haspopup="dialog" aria-label={`View ${project.title} project details`}>Project details</button>}
+        {project.live && <a href={project.live} target="_blank" rel="noreferrer" aria-label={`Live demo of ${project.title}`}>Live demo <Icon name="northeast" /></a>}
+      </div>}
       {project.workflow && <button className="button primary workflow-trigger" onClick={open} aria-haspopup="dialog">View workflow details <Icon name="northeast" /></button>}
     </div>
     {project.workflow && <WorkflowOverview />}
@@ -62,13 +68,17 @@ function ProjectCard({ project }: { project: Project }) {
 export function Work() {
   return <section id="work" className="section work">
     <div className="section-heading"><h2>Selected work</h2></div>
-    <div className="project-grid">{projects.map(project => <ProjectCard key={project.title} project={project} />)}</div>
-    <article className="compact-project">
+    <div className="project-grid">{projects.filter(project => project.featured).map(project => <ProjectCard key={project.title} project={project} />)}</div>
+    <div className="more-projects">
+      <h3 className="more-heading">More projects</h3>
+      {projects.filter(project => !project.featured).map(project => <ProjectCard key={project.title} project={project} compact />)}
+      <article className="compact-project">
       <div>
-        <h3>AI Exam Assistant</h3>
+        <h4>AI Exam Assistant</h4>
         <p>An online exam platform where teachers create tests and use AI to draft feedback. Students take exams and see their scores by topic, so they know what to study next.</p>
       </div>
       <a href="https://github.com/fayastm03/ai-exam-assistant" target="_blank" rel="noreferrer">Source code <Icon name="northeast" /></a>
-    </article>
+      </article>
+    </div>
   </section>
 }
